@@ -1,0 +1,115 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>下水処理運転支援</title><link rel="icon" type="image/png" href="icon-32.png"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="運転支援"><meta name="theme-color" content="#0f2540"><link rel="manifest" href="manifest.webmanifest"><style id="mcss">body{margin:0;background:#eef2f6;color:#263238;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:13px}.hd{background:#0f2540;color:#fff;padding:10px 14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;position:sticky;top:0;z-index:5}.hd .t{font-size:17px;font-weight:700}.hd .fr{font-size:12px;font-weight:700}.wrap{padding:10px;max-width:980px;margin:0 auto}.cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-bottom:10px}@media(max-width:720px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.cards .c:last-child{grid-column:1/3}}.c{background:#fff;border:1px solid #d5dde6;border-left-width:5px;border-radius:6px;padding:7px 10px;min-width:0;overflow-wrap:anywhere}.c .ti{color:#607d8b;font-size:11px}.c .va{font-size:19px;font-weight:700;margin:1px 0}.c .su{color:#607d8b;font-size:11px;line-height:1.35}.pn{background:#fff;border:1px solid #d5dde6;border-radius:6px;padding:8px 10px;margin-bottom:10px}.ph{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:15px;font-weight:700;color:#0f2540}.chip{font-size:11px;font-weight:400;color:#37474f;padding:1px 6px;border-radius:3px}.imp{color:#0277bd;font-size:12px;margin:3px 0}.unit{color:#90a4ae;font-size:11px;margin:0 0 4px}.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid #cfd8dc;border-radius:4px}table{border-collapse:collapse;width:100%;background:#fff;font-size:13px;white-space:nowrap}th,td{padding:5px 7px;border-bottom:1px solid #e6eaee;text-align:center}th{position:sticky;top:0;background:#1b3a5c;color:#fff;font-weight:600;font-size:12px}td.l{text-align:left}tr.op td{font-weight:700;color:#bf360c}.dsep td{background:#dfe6ee!important;font-weight:700;color:#0f2540;text-align:left}.past{font-size:12px}.past td{color:#546e7a}details.pn summary{font-size:15px;font-weight:700;color:#0f2540;cursor:pointer}.legend{color:#546e7a;font-size:11px;margin:6px 0;line-height:1.6}svg{width:100%;height:auto;display:block}.more{display:block;width:100%;margin-top:6px;padding:8px;border:1px solid #cfd8dc;border-radius:4px;background:#f5f7fa;color:#0f2540;font-size:13px}.ld{margin:6px 0 2px}.ld .h{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.ld .nm{font-weight:700;color:#37474f}.ld .wd{font-size:12px;font-weight:700}.ld .mn{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;font-size:15px;font-weight:700;color:#263238;margin-top:1px}.ld .mn .lm{margin-left:auto;font-size:13px;color:#546e7a}.ld .cc{margin-left:auto;color:#78909c;font-size:11px}.ld .bar{position:relative;height:10px;background:#eceff1;border-radius:2px;overflow:hidden;margin:3px 0}.ld .bar i{position:absolute;left:0;top:0;bottom:0}.ld .bar b{position:absolute;top:0;bottom:0;width:2px}.ld .ln{color:#546e7a;font-size:11px;line-height:1.4}.foot{color:#90a4ae;font-size:11px;text-align:center;margin:12px 0 8px;line-height:1.6}</style><style>.kf{padding:20px 14px;font-size:16px}.kf p{margin:0 0 12px}.kf input{font-size:20px;padding:10px;width:100%;max-width:320px;box-sizing:border-box;letter-spacing:.08em;border:1px solid #90a4ae;border-radius:6px;display:block;margin-bottom:12px}.kf button{font-size:18px;font-weight:700;padding:10px 32px;border:0;border-radius:6px;background:#0f2540;color:#fff}</style></head><body><div id="app"><div class="hd"><span class="t">下水処理運転支援</span></div><p class="legend" style="padding:10px">読み込み中…</p></div><script>var SHARE_URL="https://script.google.com/macros/s/AKfycbwChoc3Mc6KeftsARGB57qcUGz_Rx-BsXQeMp0iagTHCO-3sm-nKv4nr-BQmOcv4ZU/exec";
+var C={gate:'#ffe0b2',rain:'#e3edfb',fc:'#e65100',act:'#2e7d32'};
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function rows(list, cols){var h='';(list||[]).forEach(function(r){
+  if(r.date){h+='<tr class="dsep"><td class="l" colspan="'+cols.length+'">'+esc(r.date)+'</td></tr>';}
+  var bg=r.bg?' style="background:'+esc(r.bg)+'"':'';h+='<tr'+(r.op===true?' class="op"':'')+bg+'>';
+  cols.forEach(function(c){var v=typeof c.k==='function'?c.k(r):r[c.k];h+='<td'+(c.l?' class="l"':'')+'>'+esc(v)+'</td>';});
+  h+='</tr>';});return h;}
+function fresh(){var el=document.getElementById('fresh');if(!el||!window.__upd)return;
+  var m=/(\d+)\/(\d+)\/(\d+) (\d+):(\d+)/.exec(window.__upd);if(!m){el.textContent='';return;}
+  var t=new Date(+m[1],m[2]-1,+m[3],+m[4],+m[5]);var mins=Math.floor((Date.now()-t.getTime())/60000);
+  var ago=mins<1?'たった今':(mins<120?mins+'分前':Math.floor(mins/60)+'時間前');
+  el.style.color=mins<=30?'#c5e1a5':(mins<=90?'#ffcc80':'#ef9a9a');
+  el.textContent='最終更新 '+m[2]+'/'+m[3]+' '+m[4]+':'+m[5]+'（'+ago+'）'+(mins>90?' ⚠ 更新が止まっています':'');}
+function chart(c){if(!c||!c.t||c.t.length<2)return '';
+  var W=720,H=230,L=34,R=34,T=10,B=30,n=c.t.length,pw=W-L-R,ph=H-T-B;
+  function x(i){return L+i*pw/(n-1);}function y(v){return T+(1-Math.min(v,c.ymax)/c.ymax)*ph;}
+  function yr(v){return T+(1-Math.min(v,c.rmax)/c.rmax)*ph;}
+  var s='<svg viewBox="0 0 '+W+' '+H+'" xmlns="http://www.w3.org/2000/svg" font-size="10" font-family="sans-serif">';
+  var i=0;while(i<n){if(c.gate[i]){var j=i;while(j<n&&c.gate[j])j++;
+    s+='<rect x="'+x(i-0.5)+'" y="'+T+'" width="'+(x(j-0.5)-x(i-0.5))+'" height="'+ph+'" fill="'+C.gate+'" opacity="0.7"/>';i=j;}else i++;}
+  for(var g=0;g<=c.ymax;g+=20){s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y(g)+'" y2="'+y(g)+'" stroke="#eceff1"/>'
+    +'<text x="'+(L-4)+'" y="'+(y(g)+3)+'" text-anchor="end" fill="#78909c">'+g+'</text>';}
+  for(var r=0;r<=c.rmax;r+=10){s+='<text x="'+(W-R+4)+'" y="'+(yr(r)+3)+'" fill="#90caf9">'+r+'</text>';}
+  var bw=Math.max(1,pw/n*0.8);
+  for(i=0;i<n;i++){if(c.rain[i]>0){s+='<rect x="'+(x(i)-bw/2)+'" y="'+yr(c.rain[i])+'" width="'+bw+'" height="'+(T+ph-yr(c.rain[i]))+'" fill="#42a5f5" opacity="0.5"/>';}
+    if(/ 00$/.test(c.t[i])){s+='<line x1="'+x(i)+'" x2="'+x(i)+'" y1="'+T+'" y2="'+(T+ph)+'" stroke="#cfd8dc"/>'
+      +'<text x="'+x(i)+'" y="'+(H-12)+'" text-anchor="middle" fill="#78909c">'+c.t[i].slice(0,5).replace(/^0/,'')+'</text>';}}
+  var up=[],dn=[];for(i=0;i<n;i++){if(c.lo[i]!=null){up.push(x(i)+','+y(c.hi[i]));dn.unshift(x(i)+','+y(c.lo[i]));}}
+  if(up.length)s+='<polygon points="'+up.concat(dn).join(' ')+'" fill="'+C.fc+'" opacity="0.15"/>';
+  function line(a,col,w){var p=[];for(var k=0;k<n;k++){if(a[k]!=null)p.push(x(k)+','+y(a[k]));}
+    return p.length?'<polyline points="'+p.join(' ')+'" fill="none" stroke="'+col+'" stroke-width="'+w+'"/>':'';}
+  s+=line(c.act,C.act,2)+line(c.pred,C.fc,2.4);
+  if(c.now>0&&c.now<n){s+='<line x1="'+x(c.now-0.5)+'" x2="'+x(c.now-0.5)+'" y1="'+T+'" y2="'+(T+ph)+'" stroke="#78909c" stroke-dasharray="4 3"/>'
+    +'<text x="'+(x(c.now-0.5)+3)+'" y="'+(T+10)+'" fill="#546e7a">現在</text>';}
+  return s+'</svg><div class="legend"><span style="color:'+C.act+'">━ 実測揚水</span>　<span style="color:'+C.fc
+    +'">━ 予測揚水（帯＝予測幅）</span>　<span style="color:#42a5f5">▮ 雨量(右軸 mm/h)</span>　'
+    +'<span style="background:'+C.gate+'">　</span> ステップゲート変更中</div>';}
+window.__all=false;
+function limit(list,n){if(window.__all)return list;var out=[],k=0;for(var i=0;i<(list||[]).length;i++){var r=list[i];if(k>=n)break;out.push(r);k++;}return out;}
+window.__more=function(){window.__all=!window.__all;window.__render(window.__snap);};
+window.__render=function(snap){
+  window.__snap=snap;var v=snap&&snap.view?snap.view:null; var el=document.getElementById('app');if(el)el.dataset.ok='1';
+  var h='<div class="hd"><span class="t">下水処理運転支援</span><span id="fresh" class="fr"></span></div><div class="wrap">';
+  if(!v){el.innerHTML=h+'<p class="legend">まだ表示データがありません。（母艦アプリの次回更新後にご覧ください）</p></div>';return;}
+  window.__upd=v.updated_at;
+  if(v.cards){h+='<div class="cards">';v.cards.forEach(function(c){h+='<div class="c" style="border-left-color:'+esc(c.color)
+    +'"><div class="ti">'+esc(c.title)+'</div><div class="va" style="color:'+esc(c.color)+'">'+esc(c.value)
+    +'</div><div class="su">'+esc(c.sub)+'</div></div>';});h+='</div>';}
+  if(v.load&&v.load.items){var LT={ok:'#c8e6c9',warn:'#ffe0b2',over:'#ffcdd2'};
+    h+='<div class="pn"><div class="ph">'+esc(v.load.title)+'</div>';
+    v.load.items.forEach(function(t){var w=function(p){return Math.max(0,Math.min(100,p/120*100));};
+      h+='<div class="ld"><div class="h"><span class="nm">'+esc(t.name)+'</span><span class="wd" style="color:'+esc(t.color)+'">'+esc(t.word)
+        +'</span><span class="cc">'+esc(t.conc)+'</span></div>'
+        +'<div class="mn"'+(t.sign!=='ok'?' style="color:'+esc(t.color)+'"':'')+'><span>'+esc(t.main||t.line)+'</span><span class="lm">'+esc(t.limit_txt||'')+'</span></div>'
+        +'<div class="bar"><i style="width:'+w(t.pct_proj)+'%;background:'+LT[t.sign]+'"></i><i style="width:'+w(t.pct_now)+'%;background:'+esc(t.color)+'"></i>'
+        +'<b style="left:'+w(85)+'%;background:#90a4ae;width:1px"></b><b style="left:'+w(100)+'%;background:#c62828"></b></div>'
+        +(t.note?'<div class="ln" style="color:'+esc(t.color)+'">⚠ '+esc(t.note)+'</div>':'')+'</div>';});
+    h+='<div class="legend">濃い色＝現在までの累計、薄い色＝1日の見込み。灰の線＝85%（注意）、赤の線＝規制値。</div></div>';}
+  h+='<div class="pn"><div class="ph">今後の予測<span class="chip" style="background:'+C.gate+'">ステップゲート変更中</span>'
+    +'<span class="chip" style="background:'+C.rain+'">揚水に影響する雨</span></div>'
+    +'<div class="imp">'+esc(v.impact)+'</div><div class="unit">単位：揚水・返送 ㎥/min ／ 流入渠 m ／ 雨量 mm/h</div>'
+    +'<div class="scroll"><table><tr><th>時刻</th><th>揚水予測（幅）</th><th>返送目安</th><th>流入渠目標</th><th>運転操作・気象</th><th>雨量</th><th>降水確率</th></tr>'
+    +rows(limit(v.fc,24),[{k:'time'},{k:function(r){return r.pumpband!=null?r.pumpband:r.pump;}},{k:'ras'},{k:'target'},{k:'alert',l:1},{k:'rain'},{k:'pop'}])
+    +'</table></div>'+((v.fc||[]).length>24?'<button class="more" onclick="__more()">'+(window.__all?'24時間分に戻す':'72時間分をすべて表示')+'</button>':'')+'</div>';
+  if(v.chart){h+='<div class="pn"><div class="ph">揚水量と雨量（過去2日＋今後3日）</div>'+chart(v.chart)+'</div>';}
+  h+='<div class="pn"><div class="ph">実績（直近12時間）</div><div class="scroll past"><table>'
+    +'<tr><th>時刻</th><th>雨量</th><th>揚水予測</th><th>揚水実測</th><th>運転員設定</th><th>返送実績</th><th>ゲート</th><th>流入渠</th><th>流入渠目標</th></tr>'
+    +rows(v.past,[{k:'time'},{k:'rain'},{k:'pred'},{k:'act'},{k:'op'},{k:'ras'},{k:'gate'},{k:'inflow'},{k:'target'}])+'</table></div></div>';
+  if(v.table&&v.table.length){
+    h+='<details class="pn"><summary>雨天時 返送目安（早見表）</summary><div class="scroll" style="margin-top:6px"><table>'
+      +'<tr><th>揚水量</th><th>返送目安</th><th>ステップゲート変更</th></tr>';
+    v.table.forEach(function(t){var ras=t.ras+(t.full?'満':'')+(t.over?'⚠':'');var g2=(t.gate2!=null)?t.gate2:(t.gate?'yes':'');
+      var bg=g2==='yes'?' style="background:'+C.gate+'"':(g2==='cond'?' style="background:#fff3e0"':'');
+      h+='<tr'+bg+'><td>'+esc(t.pump)+'</td><td>'+esc(ras)+'</td><td>'+(g2==='yes'?'要':(g2==='cond'?'雨が続く時など':'−'))+'</td></tr>';});
+    h+='</table></div><div class="legend">'+(v.table_note?esc(v.table_note):('晴天は返送5.5固定。雨天は揚水量に応じて返送を上げ、揚水'+esc(v.thr)
+      +'超で「ステップゲート変更」も実施（勤務時間帯に）。満=全量返送 ／ ⚠=越流率超過。'))+'</div></details>';
+  }
+  if(v.analysis&&v.analysis.rows){h+='<details class="pn"><summary>分析値（手分析の最新）</summary><div class="scroll" style="margin-top:6px"><table>'
+      +'<tr><th>項目</th><th>最新値</th><th>測定日</th><th>前回からの変化</th><th>自動計測</th></tr>';var sc=null;
+    v.analysis.rows.forEach(function(r){if(r.section!==sc){sc=r.section;h+='<tr class="dsep"><td class="l" colspan="5">'+esc(sc)+'</td></tr>';}
+      h+='<tr><td class="l">'+esc(r.label)+'</td><td>'+esc(r.value)+'</td><td>'+esc(r.date)+'</td><td>'+esc(r.diff)+'</td><td>'+esc(r.auto)+'</td></tr>';});
+    h+='</table></div><div class="legend">項目ごとに測定の頻度が違います。「自動計測」は同じ日の放流水の自動計測（毎時）の平均です。</div></details>';}
+  h+='<div class="legend">運転操作の手順：ステップゲート変更（ブロワを最低に・終沈引抜・消泡水・余剰汚泥引抜を止める）→ 復帰は ブロワ少し上げ → 返送を段階的に → '
+    +'ステップゲート復帰（終沈引抜再開） → ブロワ通常運転・消泡水再開・余剰汚泥引抜 再開（時刻順）。雨がやむ見込みで短い時は「返送を上げて対応（ステップゲートは変更しない）」。'
+    +'返送目安の 満=全量返送 ／ ⚠=越流率超過（巻き上げ注意）。</div>';
+  h+='<div class="foot">'+esc(v.flow||'')+'<br>このページは5分ごとに自動で最新を読み込みます　© 2026 Quest Co., Ltd.</div></div>';
+  el.innerHTML=h;fresh();
+};
+setInterval(fresh,30000);
+
+var KEY='';try{KEY=localStorage.getItem('wtos_key')||'';}catch(e){}
+function q(k){return SHARE_URL+'?'+k+'&_t='+Date.now();}
+function norm(s){s=String(s||'');if(s.normalize)s=s.normalize('NFKC');return s.toUpperCase().replace(/[^A-Z0-9]/g,'');}
+function head(b){return '<div class="hd"><span class="t">下水処理運転支援</span></div><div class="kf">'+b+'</div>';}
+function ask(msg){var el=document.getElementById('app');el.dataset.ok='';
+  el.innerHTML=head('<form id="kform"><p>'+(msg||'合言葉を入れてください（この端末で最初の1回だけ）')+'</p>'
+    +'<input id="kin" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="合言葉">'
+    +'<button type="submit">開く</button></form>');
+  document.getElementById('kform').onsubmit=function(ev){ev.preventDefault();var k=norm(document.getElementById('kin').value);
+    if(!k)return;KEY=k;el.innerHTML=head('<p>読み込み中…</p>');load();};}
+window.__got=function(d){
+  if(d&&d.error==='token'){KEY='';try{localStorage.removeItem('wtos_key');}catch(e){}ask('合言葉が違います。もう一度入れてください');return;}
+  if(d&&d.error)return;
+  try{localStorage.setItem('wtos_key',KEY);}catch(e){}
+  __render(d);};
+function load(){if(!KEY)return;var s=document.createElement('script');
+  s.src=q('callback=__got&key='+encodeURIComponent(KEY));
+  s.onerror=function(){var el=document.getElementById('app');if(el&&!el.dataset.ok)el.innerHTML=head('<p>データを読めませんでした。通信を確かめて、開き直してください。</p>');};
+  document.body.appendChild(s);setTimeout(function(){s.remove();},30000);}
+var __started=false;
+function start(){if(__started)return;__started=true;if(KEY)load();else ask();setInterval(load,300000);}
+(function(){var a=document.createElement('script');a.src=q('asset=mobile');
+  a.onload=start;a.onerror=start;document.body.appendChild(a);setTimeout(start,8000);})();
+</script></body></html>
