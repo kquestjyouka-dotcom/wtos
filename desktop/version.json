@@ -1,7 +1,7 @@
 {
-  "version": "1.99.0",
-  "url": "https://github.com/kquestjyouka-dotcom/wtos/releases/download/v1.99.0/PumpForecast_Setup.exe",
-  "notes": "子機とスマホのページは、合言葉を入れた端末だけがデータを読めるようにした（端末ごとに最初の1回だけ入力）。子機のアップデートの配布先を GitHub に変更",
-  "size": 82437206,
-  "sha256": "e7c4faa2d8b85b2da835dafdf5e1612e8b399b471aad8315998974af88dcb825"
+  "version": "2.0.0",
+  "url": "https://github.com/kquestjyouka-dotcom/wtos/releases/download/v2.0.0/PumpForecast_Setup.exe",
+  "notes": "予備の母艦：母艦が30分止まったら、予備にした子機が代わりに予測して配る（AIの補正なし）。母艦が戻れば母艦に戻る",
+  "size": 82459992,
+  "sha256": "9272484ebc9dd578a1d423484b93842a06472fd1dd42e081254f65f1dd86edae"
 }
