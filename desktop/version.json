@@ -1,7 +1,7 @@
 {
-  "version": "2.0.0",
-  "url": "https://github.com/kquestjyouka-dotcom/wtos/releases/download/v2.0.0/PumpForecast_Setup.exe",
-  "notes": "予備の母艦：母艦が30分止まったら、予備にした子機が代わりに予測して配る（AIの補正なし）。母艦が戻れば母艦に戻る",
-  "size": 82459992,
-  "sha256": "9272484ebc9dd578a1d423484b93842a06472fd1dd42e081254f65f1dd86edae"
+  "version": "2.2.0",
+  "url": "https://github.com/kquestjyouka-dotcom/wtos/releases/download/v2.2.0/PumpForecast_Setup.exe",
+  "notes": "予測・AIの計算を中央監視のPCに移せるようにした。事務所のPCは管理の入力をして計算のPCへ送り、止まった時は予備として代わりに予測する",
+  "size": 82489231,
+  "sha256": "1b0c14dfdb897d85a86cb6baf8252565e2dd52b59b8f05e8ac0391388d24386a"
 }
