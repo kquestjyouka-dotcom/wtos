@@ -1,7 +1,7 @@
 {
-  "version": "2.2.0",
-  "url": "https://github.com/kquestjyouka-dotcom/wtos/releases/download/v2.2.0/PumpForecast_Setup.exe",
-  "notes": "予測・AIの計算を中央監視のPCに移せるようにした。事務所のPCは管理の入力をして計算のPCへ送り、止まった時は予備として代わりに予測する",
-  "size": 82489231,
-  "sha256": "1b0c14dfdb897d85a86cb6baf8252565e2dd52b59b8f05e8ac0391388d24386a"
+  "version": "2.2.1",
+  "url": "https://github.com/kquestjyouka-dotcom/wtos/releases/download/v2.2.1/PumpForecast_Setup.exe",
+  "notes": "冬で DO が低い系列があっても、終沈の pH・アルカリ度に余裕がない間はブロワ風量を上げる提案を出さない（提案と理由の食い違いを直した）",
+  "size": 83513683,
+  "sha256": "4ec04fa3b503ac04d0d709402598eaef075a4e1c9c28085726a0733b9bda306f"
 }
