@@ -1,7 +1,7 @@
 {
-  "version": "2.3.0",
-  "url": "https://github.com/kquestjyouka-dotcom/wtos/releases/download/v2.3.0/PumpForecast_Setup.exe",
-  "notes": "脱水計画を軽くし、いまの運転（日報の値）のまま続けた時の見通しだけにした。現場で変えて日報に入れると、次の計算で見通しが変わる",
-  "size": 83503546,
-  "sha256": "bee857d6a8a60d550c7812f20bc3610ac1c98015b13ec3ae9f4ef61c6226a1df"
+  "version": "2.3.1",
+  "url": "https://github.com/kquestjyouka-dotcom/wtos/releases/download/v2.3.1/PumpForecast_Setup.exe",
+  "notes": "消化汚泥の引抜きを変えたのに、見通しの項目が別の量（54 → 48 など）を出していたのを直した。引抜量の判断は消化槽の項目だけにした",
+  "size": 83503325,
+  "sha256": "9d4e1309cc243cbb4b0efa460d262b3824e165712328945ab5102322c0a653e6"
 }
