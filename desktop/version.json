@@ -1,7 +1,7 @@
 {
-  "version": "2.2.1",
-  "url": "https://github.com/kquestjyouka-dotcom/wtos/releases/download/v2.2.1/PumpForecast_Setup.exe",
-  "notes": "冬で DO が低い系列があっても、終沈の pH・アルカリ度に余裕がない間はブロワ風量を上げる提案を出さない（提案と理由の食い違いを直した）",
-  "size": 83513683,
-  "sha256": "4ec04fa3b503ac04d0d709402598eaef075a4e1c9c28085726a0733b9bda306f"
+  "version": "2.3.0",
+  "url": "https://github.com/kquestjyouka-dotcom/wtos/releases/download/v2.3.0/PumpForecast_Setup.exe",
+  "notes": "脱水計画を軽くし、いまの運転（日報の値）のまま続けた時の見通しだけにした。現場で変えて日報に入れると、次の計算で見通しが変わる",
+  "size": 83503546,
+  "sha256": "bee857d6a8a60d550c7812f20bc3610ac1c98015b13ec3ae9f4ef61c6226a1df"
 }
