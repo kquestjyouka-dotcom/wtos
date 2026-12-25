@@ -1,7 +1,7 @@
 {
-  "version": "2.3.1",
-  "url": "https://github.com/kquestjyouka-dotcom/wtos/releases/download/v2.3.1/PumpForecast_Setup.exe",
-  "notes": "消化汚泥の引抜きを変えたのに、見通しの項目が別の量（54 → 48 など）を出していたのを直した。引抜量の判断は消化槽の項目だけにした",
-  "size": 83503325,
-  "sha256": "9d4e1309cc243cbb4b0efa460d262b3824e165712328945ab5102322c0a653e6"
+  "version": "2.4.0",
+  "url": "https://github.com/kquestjyouka-dotcom/wtos/releases/download/v2.4.0/PumpForecast_Setup.exe",
+  "notes": "「運転の現状と提案」の文を短くした。結論は1〜2文だけにし、くわしい内容は「詳しく見る」に入れた",
+  "size": 83503137,
+  "sha256": "d8152000bd71770bcd00182e0a6f81bbbed144faadf41e2f552a1ade54c6ccf0"
 }
