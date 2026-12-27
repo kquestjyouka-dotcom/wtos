@@ -1,7 +1,7 @@
 {
-  "version": "2.4.0",
-  "url": "https://github.com/kquestjyouka-dotcom/wtos/releases/download/v2.4.0/PumpForecast_Setup.exe",
-  "notes": "「運転の現状と提案」の文を短くした。結論は1〜2文だけにし、くわしい内容は「詳しく見る」に入れた",
-  "size": 83503137,
-  "sha256": "d8152000bd71770bcd00182e0a6f81bbbed144faadf41e2f552a1ade54c6ccf0"
+  "version": "2.4.1",
+  "url": "https://github.com/kquestjyouka-dotcom/wtos/releases/download/v2.4.1/PumpForecast_Setup.exe",
+  "notes": "年末年始など4日以上の連休の前と連休中は、消化汚泥の引抜量を消化槽の項目に出すようにした",
+  "size": 83506578,
+  "sha256": "dccac32bba4a8a1f1323b125127e083df125ef2d856f9044403de62d8d349106"
 }
