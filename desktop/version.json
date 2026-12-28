@@ -1,7 +1,7 @@
 {
-  "version": "2.4.2",
-  "url": "https://github.com/kquestjyouka-dotcom/wtos/releases/download/v2.4.2/PumpForecast_Setup.exe",
-  "notes": "雨の後の小雨で流入渠が底の時に、揚水量を上げる提案が出ないようにした",
-  "size": 83507287,
-  "sha256": "684b224662514ab7760f6c5de70ea326142d9311249b0f9e7fcf94a017ad06b1"
+  "version": "2.5.0",
+  "url": "https://github.com/kquestjyouka-dotcom/wtos/releases/download/v2.5.0/PumpForecast_Setup.exe",
+  "notes": "アップデートの準備ができたら、画面の中央に流れる文字で知らせるようにした（押すとアップデート）",
+  "size": 83509861,
+  "sha256": "1dd0111a307c2f3ff73dadf674c47468c19188819bf2670fafd74f395a05c69a"
 }
