@@ -1,7 +1,7 @@
 {
-  "version": "2.4.1",
-  "url": "https://github.com/kquestjyouka-dotcom/wtos/releases/download/v2.4.1/PumpForecast_Setup.exe",
-  "notes": "年末年始など4日以上の連休の前と連休中は、消化汚泥の引抜量を消化槽の項目に出すようにした",
-  "size": 83506578,
-  "sha256": "dccac32bba4a8a1f1323b125127e083df125ef2d856f9044403de62d8d349106"
+  "version": "2.4.2",
+  "url": "https://github.com/kquestjyouka-dotcom/wtos/releases/download/v2.4.2/PumpForecast_Setup.exe",
+  "notes": "雨の後の小雨で流入渠が底の時に、揚水量を上げる提案が出ないようにした",
+  "size": 83507287,
+  "sha256": "684b224662514ab7760f6c5de70ea326142d9311249b0f9e7fcf94a017ad06b1"
 }
