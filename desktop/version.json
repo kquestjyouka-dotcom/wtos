@@ -1,7 +1,7 @@
 {
-  "version": "2.5.0",
-  "url": "https://github.com/kquestjyouka-dotcom/wtos/releases/download/v2.5.0/PumpForecast_Setup.exe",
-  "notes": "アップデートの準備ができたら、画面の中央に流れる文字で知らせるようにした（押すとアップデート）",
-  "size": 83509861,
-  "sha256": "1dd0111a307c2f3ff73dadf674c47468c19188819bf2670fafd74f395a05c69a"
+  "version": "2.5.1",
+  "url": "https://github.com/kquestjyouka-dotcom/wtos/releases/download/v2.5.1/PumpForecast_Setup.exe",
+  "notes": "メイン画面のブロワ風量は、理由を書かずに必要風量だけを出すようにした",
+  "size": 83508857,
+  "sha256": "c37e865aa30c9404d3325678014d3345030277c703250f50b6cb7e3b57b4498b"
 }
