@@ -1,7 +1,7 @@
 {
-  "version": "2.6.0",
-  "url": "https://github.com/kquestjyouka-dotcom/wtos/releases/download/v2.6.0/PumpForecast_Setup.exe",
-  "notes": "汚泥齢の横に A-SRT を並べ、予備の計算も 1・2槽目（空気なし）を除いた形にそろえた",
-  "size": 83509228,
-  "sha256": "8c4bdb9f963cbe47c172f9652063d2daf115765ba37793abecf827acf2ee2cd3"
+  "version": "2.7.0",
+  "url": "https://github.com/kquestjyouka-dotcom/wtos/releases/download/v2.7.0/PumpForecast_Setup.exe",
+  "notes": "PC025 は、アップデートの帯が出て2時間押されなければ、雨でない時に自動で入れるようにした",
+  "size": 83514136,
+  "sha256": "fb05b81c6d9d80adbd0647faec5c799d395848af5ddd34f57b4dc719c3eb8612"
 }
