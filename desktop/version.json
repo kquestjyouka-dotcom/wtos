@@ -1,7 +1,7 @@
 {
-  "version": "2.5.1",
-  "url": "https://github.com/kquestjyouka-dotcom/wtos/releases/download/v2.5.1/PumpForecast_Setup.exe",
-  "notes": "メイン画面のブロワ風量は、理由を書かずに必要風量だけを出すようにした",
-  "size": 83508857,
-  "sha256": "c37e865aa30c9404d3325678014d3345030277c703250f50b6cb7e3b57b4498b"
+  "version": "2.6.0",
+  "url": "https://github.com/kquestjyouka-dotcom/wtos/releases/download/v2.6.0/PumpForecast_Setup.exe",
+  "notes": "汚泥齢の横に A-SRT を並べ、予備の計算も 1・2槽目（空気なし）を除いた形にそろえた",
+  "size": 83509228,
+  "sha256": "8c4bdb9f963cbe47c172f9652063d2daf115765ba37793abecf827acf2ee2cd3"
 }
